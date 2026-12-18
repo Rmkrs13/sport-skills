@@ -13,7 +13,7 @@ De codes achter elk signaal verwijzen naar checklist.md.
 | Code | Signaal | Zo herken je het | Zo los je het op | Checklist |
 |---|---|---|---|---|
 | A1 | Paarse gloed | Paars-blauw kleurverloop, halo achter de titel, gloeiende knoppen | Kleuren uit je onderwerp of huisstijl, vlakke kleurvlakken | L3, L8 |
-| A2 | Kaartjes in kaartjes | Kaders met schaduw in kaders met schaduw | Eén niveau, witruimte en lijnen in plaats van kaders | L5 |
+| A2 | Kaartjes in kaartjes | Kaders met schaduw in kaders met schaduw | Eén niveau, witruimte in plaats van kaders | L5 |
 | A3 | Labeltje boven de titel | Een pilletje of klein woord in hoofdletters boven de titel ("Nieuw", "Introducing") | Weglaten, de titel zegt het al | L6 |
 | A4 | Drie identieke tegels | Icoon, kopje, zinnetje, drie keer naast elkaar | Eén punt per slide, of duidelijk verschil in belang | L6, B1 |
 | A5 | Schuine schreeftitel | Cursieve schreefletter op crème als snelle weg naar "chic" | Een lettertype dat bij je onderwerp past, max. 2 in totaal | L7 |
@@ -33,3 +33,5 @@ De codes achter elk signaal verwijzen naar checklist.md.
 | B7 | Kop- en voettekst die niemand vroeg (presentatietitel, sectienaam, paginanummer op elke slide) | Weglaten. Vraagt je huisstijl een logo, zet het dan onbewerkt op een vaste plek | L5, L6 |
 | B8 | Vetgedrukte woorden in lopende tekst, titels in hoofdletters | Nadruk met grootte, kleur of positie. Heeft je huisstijl een vette stijl (bv. een kernzin in een kader), gebruik die spaarzaam | L4, L6 |
 | B9 | Nietszeggende stockfoto (handdruk, lachend team aan laptop) | Eigen beeld of beeld dat je publiek raakt | T3, L2 |
+| B10 | Versiering zonder reden: een streepje boven of onder de titel, lijntjes, balkjes, bolletjes, losse vormen, iconen | Weglaten. Maak de titel groter en het beeld sterker | L5, L6 |
+| B11 | Alleen tekst op een gekleurd vlak, slide na slide | Een sterke foto over minstens de helft van de slide, met een korte vette titel | L2, T1, T3 |

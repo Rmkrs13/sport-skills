@@ -1,6 +1,6 @@
 {
   "name": "overtuigende-presentatie",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Maak een overtuigende presentatie als één HTML-bestand, getoetst aan de checklist van de sportopleidingen, zonder AI-slop.",
   "author": {
     "name": "Rmkrs13",
@@ -13,7 +13,7 @@
   "interface": {
     "displayName": "Overtuigende presentatie",
     "shortDescription": "Van unpopular opinion tot overtuigende HTML-slides.",
-    "longDescription": "Stelt eerst vragen, laat jou de boodschap, de stijl en het slideplan kiezen, bouwt dan één HTML-presentatie met pijltjes, bewerken, overzicht en volledig scherm, en jureert het resultaat met de checklist van 48 criteria.",
+    "longDescription": "Stelt eerst vragen, laat jou de boodschap, de stijl en het slideplan kiezen, bouwt dan één HTML-presentatie rond sterke foto's en grote titels, met pijltjes, bewerken, overzicht en volledig scherm, en jureert het resultaat met de checklist van 48 criteria.",
     "developerName": "Rmkrs13",
     "category": "Productivity",
     "websiteURL": "https://github.com/Rmkrs13/sport-skills",

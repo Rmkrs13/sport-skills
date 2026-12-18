@@ -7,20 +7,45 @@
 <!--
   SJABLOON VOOR EEN HTML-PRESENTATIE
   Kopieer dit bestand met een bestandsopdracht (niet overtypen: dat kost tokens) en pas alleen aan:
-  1. de kleuren en het lettertype in :root
-  2. de slides tussen <main> en </main>, met hun sprekersnotities
+  1. de kleuren en de lettertypes in :root (--titel is voor de titels: kies een vet, uitgesproken lettertype)
+  2. de slides tussen <main> en </main>, met hun beelden en sprekersnotities
+  Beeld eerst: elke slide is een foto met een grote vette titel. Kies per slide een opbouw:
+     foto         foto over de hele slide, titel onderaan (foto boven = titel bovenaan)
+     half         foto op de helft, titel op een kleurvlak (half links = foto links)
+     vrij         uitgesneden beeld op wit, titel ernaast
+     groot        één reuzegroot woord of getal, hoogstens één keer per presentatie
+  Geen streepjes, lijnen, bolletjes, iconen, kaders of andere versiering toevoegen.
   Laat het blok BEDIENING (in de CSS en bovenaan het script) staan zoals het is.
   Idee van de vaste, meeschalende scène: frontend-slides van Zara Zhang (MIT-licentie).
 -->
 <style>
-:root{--bg:#FFFFFF;--ink:#111111;--accent:#FA6432;--font:system-ui,sans-serif;--px:140px}
+:root{--bg:#FFFFFF;--ink:#111111;--accent:#FA6432;--op-accent:#111111;--font:system-ui,sans-serif;--titel:system-ui,sans-serif;--px:110px}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:#000}
 .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--bg)}
-.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .4s;background:var(--bg);font-family:var(--font);color:var(--ink);font-size:36px;line-height:1.4}
-.slide.on{visibility:visible;opacity:1}
-.slide h1,.slide h2{font-weight:600;letter-spacing:-.02em;line-height:1.02}
-.slide h1{font-size:180px}.slide h2{font-size:96px}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;transition:opacity 0s .4s,visibility 0s .4s;background:var(--bg);font-family:var(--font);color:var(--ink);font-size:36px;line-height:1.4}
+.slide.on{visibility:visible;opacity:1;z-index:1;transition:opacity .4s}
+.slide h1,.slide h2{font-family:var(--titel);font-weight:800;letter-spacing:-.03em;line-height:.95;text-wrap:balance}
+.slide h1{font-size:250px}.slide h2{font-size:200px}
+.slide .tekst{position:absolute;z-index:1}.slide .tekst p{font-size:56px;line-height:1.2;margin-top:34px}
+.beeld{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto{background:#333;color:#fff}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 75%)}
+.foto .tekst{left:var(--px);right:var(--px);bottom:95px}
+.foto.boven::after{background:linear-gradient(to bottom,rgba(0,0,0,.8),rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 75%)}
+.foto.boven .tekst{top:95px;bottom:auto}
+.half{background:var(--accent);color:var(--op-accent)}
+.half .beeld{left:50%;width:50%}.half.links .beeld{left:0}
+.half .tekst{left:var(--px);width:calc(960px - var(--px) - 50px);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.half.links .tekst{left:calc(960px + 70px)}
+.half h1{font-size:180px}.half h2{font-size:150px}
+.vrij{background:#fff;color:#111}
+.vrij .beeld{left:46%;width:50%;top:5%;height:90%;object-fit:contain}
+.vrij .tekst{left:var(--px);width:760px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.vrij h2{font-size:150px}
+.groot{background:var(--accent);color:var(--op-accent)}
+.groot .tekst{inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--px)}
+.groot h2{font-size:480px;line-height:.85}
 [data-step]{opacity:0;transform:translateY(16px);transition:opacity .4s,transform .5s}
 [data-step].is-on{opacity:1;transform:none}
 aside.notes{display:none}
@@ -31,8 +56,9 @@ aside.notes{display:none}
 #help div{background:#fff;color:#111;padding:30px 40px;border-radius:8px;font:17px/1.9 system-ui,sans-serif}
 #help kbd{display:inline-block;min-width:32px;text-align:center;background:#111;color:#fff;border-radius:4px;padding:0 8px;margin-right:10px;font:14px/1.6 system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{html,body{overflow:visible;height:auto}.stage{position:static;transform:none!important}
- .slide{position:relative;visibility:visible;opacity:1;break-after:page}
+@page{size:1920px 1080px;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact;transition:none!important;animation:none!important}html,body{overflow:visible;height:auto}.stage{position:static;height:auto;overflow:visible;transform:none!important}
+ .slide{position:relative;visibility:visible;opacity:1;break-after:page;break-inside:avoid}.slide:last-of-type{break-after:auto}
  [data-step]{opacity:1;transform:none}#notes,#black,#help{display:none!important}}
 /* ===========================================================
    BEDIENING MET DE MUIS: pijltjes, bewerken, overzicht, volledig scherm
@@ -76,15 +102,16 @@ body.dk-editing .slide [data-step],body.dk-editing .slide .reveal{opacity:1!impo
 <body>
 <main class="stage" id="stage">
 
-  <section class="slide">
-    <h1 style="position:absolute;left:var(--px);top:300px">Openingszin</h1>
-    <aside class="notes">Wat ik zeg bij de opening.</aside>
+  <section class="slide foto">
+    <img class="beeld" src="beelden/1.jpg" alt="Beschrijf wat er op de foto staat">
+    <div class="tekst"><h1>Openingszin</h1></div>
+    <aside class="notes">Wat ik zeg bij de opening. Beeld: maker, bron, licentie.</aside>
   </section>
 
-  <section class="slide">
-    <h2 style="position:absolute;left:var(--px);top:140px">Eén idee per slide</h2>
-    <p data-step="1" style="position:absolute;left:var(--px);top:420px">Verschijnt bij de eerste klik.</p>
-    <aside class="notes">Wat ik zeg bij deze slide.</aside>
+  <section class="slide half">
+    <img class="beeld" src="beelden/2.jpg" alt="Beschrijf wat er op de foto staat">
+    <div class="tekst"><h2>Eén idee</h2><p data-step="1">Verschijnt bij de eerste klik.</p></div>
+    <aside class="notes">Wat ik zeg bij deze slide. Beeld: maker, bron, licentie.</aside>
   </section>
 
 </main>

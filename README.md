@@ -12,7 +12,9 @@ Die skill doet vooral twee dingen:
 AI-slop is wat AI kiest als jij niet kiest. Daarom:
 
 - stelt de skill eerst vragen, en kies jij de boodschap, de stijl en het slideplan;
-- vermijdt hij 16 signalen van AI-slop, elk met een oplossing. Bijvoorbeeld paarse gloed, kaartjes in kaartjes, drie identieke tegels, holle tekst, emoji als opsommingsteken, cijfers zonder bron en "Vragen?" als laatste slide;
+- zet hij beeld op de eerste plaats: bijna elke slide is een sterke foto met een grote, vette, korte titel. Hij vraagt eerst naar je eigen foto's;
+- laat hij versiering weg: geen streepjes, lijntjes, bolletjes of iconen die niets vertellen;
+- vermijdt hij 18 signalen van AI-slop, elk met een oplossing. Bijvoorbeeld paarse gloed, kaartjes in kaartjes, drie identieke tegels, holle tekst, emoji als opsommingsteken, cijfers zonder bron en "Vragen?" als laatste slide;
 - jureert hij het resultaat op die signalen en op de checklist overtuigende presentatie, met 48 criteria.
 
 Alle signalen staan in [slop-signalen.md](plugins/overtuigende-presentatie/skills/overtuigende-presentatie/references/slop-signalen.md).
@@ -33,7 +35,7 @@ Je krijgt één HTML-bestand dat je opent in Chrome of Edge. Beweeg je muis en d
 
 ## Wat er niet in zit
 
-Geen vaste vormgeving. Het sjabloon is bewust kaal, zodat niet elke presentatie er hetzelfde uitziet. Jij kiest de stijl, of je geeft je eigen huisstijl mee.
+Geen vaste huisstijl en geen foto's. Het sjabloon legt alleen vast hoe foto en titel samen op een slide staan. Kleuren, lettertype en beeld kies jij, of je geeft je eigen huisstijl mee.
 
 ## Installeren
 
@@ -108,7 +110,7 @@ plugins/overtuigende-presentatie/
     references/checklist.md             de checklist, 48 criteria
     references/slop-signalen.md         wat je vermijdt
     references/html-presentatie.md      de technische afspraken
-    assets/sjabloon.html                het vertrekpunt met de bediening
+    assets/sjabloon.html                het vertrekpunt: fotoslides en bediening
 ```
 
 ## Bronnen
