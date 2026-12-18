@@ -51,6 +51,8 @@ Typ `@overtuigende-presentatie` en daarna je vraag, bijvoorbeeld:
 
 Zet nooit persoonsgegevens of vertrouwelijke informatie van een klant in je vraag of je bronnen.
 
+De skill is een goede start, geen garantie op punten. Het blijft AI, met deels een eigen wil: ook de score die hij geeft is een inschatting. Beslis zelf, objectief en met de rubriek ernaast, of je presentatie opbouwt naar je boodschap.
+
 ## Wat zit erin
 
 ```

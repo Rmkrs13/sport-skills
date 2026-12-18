@@ -22,6 +22,7 @@ Werk in deze volgorde. Waar "wacht" staat, stop je tot de student antwoordt.
 6. Maak een slideplan als tabel met de kolommen: nummer, wat het publiek ziet, wat de student zegt, welk criterium de slide dient. Zorg dat de eerste slide de aandacht grijpt (B2, V2), dat de kernboodschap regelmatig terugkeert (V4) en dat de laatste slide de take-home message toont (B5, V3). Wacht op akkoord.
 7. Bouw de presentatie als één HTML-bestand volgens references/html-presentatie.md: kopieer assets/sjabloon.html met een bestandsopdracht en vul daarna de slides in. Zet in de sprekersnotities per slide wat de student zegt. Zeg de student daarna hoe de knoppen werken: pijltjes, overzicht, volledig scherm, en het potlood om tekst aan te passen en op te slaan.
 8. Jureer streng. Overloop references/checklist.md rubriek per rubriek en references/slop-signalen.md signaal per signaal. Geef per rubriek een score op de schaal van de checklist en noem de criteria die nog niet in orde zijn, met hun code. Criteria met * tellen alleen in fase 2. Criteria die over het brengen gaan (Verhaal, Taal, T7, T8, Timing) kan je niet beoordelen uit het bestand: zet ze op een oefenlijst voor de student. Geef daarna maximaal 5 concrete verbeteringen, de belangrijkste eerst. Pas niets aan zonder akkoord.
+   Sluit af met deze zin: "Dit is een inschatting van AI, geen garantie op punten. Beslis zelf, objectief en met de rubriek ernaast, of elke slide opbouwt naar je boodschap."
 
 Na stap 8 pas je alleen nog gericht aan wat de student vraagt, slide per slide.
 
