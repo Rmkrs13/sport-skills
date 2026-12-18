@@ -1,13 +1,39 @@
 # Skills sportopleidingen
 
-Een plugin-marktplaats voor ChatGPT en Codex. Hij bevat één plugin: **overtuigende-presentatie**.
+Een plugin-marktplaats voor ChatGPT en Codex, met één skill: **overtuigende-presentatie**.
 
-Die skill helpt je een overtuigende presentatie maken als één HTML-bestand:
+Die skill doet vooral twee dingen:
 
-- hij stelt eerst zijn vragen;
-- jij kiest de boodschap, de stijl en het slideplan;
-- hij bouwt de slides, met pijltjes, bewerken en opslaan, een overzicht en volledig scherm;
-- hij jureert het resultaat met de checklist van 48 criteria.
+1. **Anti-AI-slop:** hij helpt je een presentatie maken die er niet uitziet als elke andere AI-presentatie.
+2. **Slides die je zelf beheert:** je past tekst aan, slaat op en springt tussen slides, zonder AI opnieuw te laten bouwen.
+
+## Anti-AI-slop
+
+AI-slop is wat AI kiest als jij niet kiest. Daarom:
+
+- stelt de skill eerst vragen, en kies jij de boodschap, de stijl en het slideplan;
+- vermijdt hij 16 signalen van AI-slop, elk met een oplossing. Bijvoorbeeld paarse gloed, kaartjes in kaartjes, drie identieke tegels, holle tekst, emoji als opsommingsteken, cijfers zonder bron en "Vragen?" als laatste slide;
+- jureert hij het resultaat op die signalen en op de checklist overtuigende presentatie, met 48 criteria.
+
+Alle signalen staan in [slop-signalen.md](plugins/overtuigende-presentatie/skills/overtuigende-presentatie/references/slop-signalen.md).
+
+## Je slides beheren
+
+Je krijgt één HTML-bestand dat je opent in Chrome of Edge. Beweeg je muis en de knoppen verschijnen.
+
+| Wat | Knop of toets |
+|---|---|
+| Verder en terug | pijltjes links en rechts, of de pijltjestoetsen |
+| Tekst bewerken | potlood of E |
+| Opslaan | de knop Opslaan, of Ctrl/Cmd + S |
+| Overzicht van alle slides | raster of O |
+| Volledig scherm | F |
+| Sprekersnotities | N |
+| Alle toetsen | ? |
+
+## Wat er niet in zit
+
+Geen vaste vormgeving. Het sjabloon is bewust kaal, zodat niet elke presentatie er hetzelfde uitziet. Jij kiest de stijl, of je geeft je eigen huisstijl mee.
 
 ## Installeren
 
@@ -37,11 +63,7 @@ codex plugin marketplace add Rmkrs13/sport-skills
 codex plugin add overtuigende-presentatie@sport-skills
 ```
 
-Start daarna een nieuwe sessie. Updates haal je op met:
-
-```bash
-codex plugin marketplace upgrade sport-skills
-```
+Start daarna een nieuwe sessie.
 
 ## Gebruiken
 
@@ -53,7 +75,29 @@ Zet nooit persoonsgegevens of vertrouwelijke informatie van een klant in je vraa
 
 De skill is een goede start, geen garantie op punten. Het blijft AI, met deels een eigen wil: ook de score die hij geeft is een inschatting. Beslis zelf, objectief en met de rubriek ernaast, of je presentatie opbouwt naar je boodschap.
 
-## Wat zit erin
+## De skill beheren
+
+Updates ophalen:
+
+```bash
+codex plugin marketplace upgrade sport-skills
+```
+
+De skill verwijderen:
+
+```bash
+codex plugin remove overtuigende-presentatie@sport-skills
+```
+
+De marktplaats verwijderen:
+
+```bash
+codex plugin marketplace remove sport-skills
+```
+
+Importeerde een beheerder de marktplaats in ChatGPT, dan komen updates daar automatisch binnen, één keer per dag.
+
+## Bestanden
 
 ```
 .agents/plugins/marketplace.json        de catalogus
