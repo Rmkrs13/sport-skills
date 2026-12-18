@@ -1,0 +1,20 @@
+{
+  "name": "sport-skills",
+  "interface": {
+    "displayName": "Skills sportopleidingen"
+  },
+  "plugins": [
+    {
+      "name": "overtuigende-presentatie",
+      "source": {
+        "source": "local",
+        "path": "./plugins/overtuigende-presentatie"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

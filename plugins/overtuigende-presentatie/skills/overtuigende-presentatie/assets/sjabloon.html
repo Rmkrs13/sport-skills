@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titel van de presentatie</title>
+<!--
+  SJABLOON VOOR EEN HTML-PRESENTATIE
+  Kopieer dit bestand met een bestandsopdracht (niet overtypen: dat kost tokens) en pas alleen aan:
+  1. de kleuren en het lettertype in :root
+  2. de slides tussen <main> en </main>, met hun sprekersnotities
+  Laat het blok BEDIENING (in de CSS en bovenaan het script) staan zoals het is.
+  Idee van de vaste, meeschalende scène: frontend-slides van Zara Zhang (MIT-licentie).
+-->
+<style>
+:root{--bg:#FFFFFF;--ink:#111111;--accent:#FA6432;--font:system-ui,sans-serif;--px:140px}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--bg)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .4s;background:var(--bg);font-family:var(--font);color:var(--ink);font-size:36px;line-height:1.4}
+.slide.on{visibility:visible;opacity:1}
+.slide h1,.slide h2{font-weight:600;letter-spacing:-.02em;line-height:1.02}
+.slide h1{font-size:180px}.slide h2{font-size:96px}
+[data-step]{opacity:0;transform:translateY(16px);transition:opacity .4s,transform .5s}
+[data-step].is-on{opacity:1;transform:none}
+aside.notes{display:none}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;background:#111;color:#eee;font:16px/1.5 system-ui;padding:16px 24px;display:none;z-index:950}
+#notes.open{display:block}
+#black{position:fixed;inset:0;background:#000;display:none;z-index:980}#black.on{display:block}
+#help{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.75);z-index:990}#help.open{display:grid}
+#help div{background:#fff;color:#111;padding:30px 40px;border-radius:8px;font:17px/1.9 system-ui,sans-serif}
+#help kbd{display:inline-block;min-width:32px;text-align:center;background:#111;color:#fff;border-radius:4px;padding:0 8px;margin-right:10px;font:14px/1.6 system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{html,body{overflow:visible;height:auto}.stage{position:static;transform:none!important}
+ .slide{position:relative;visibility:visible;opacity:1;break-after:page}
+ [data-step]{opacity:1;transform:none}#notes,#black,#help{display:none!important}}
+/* ===========================================================
+   BEDIENING MET DE MUIS: pijltjes, bewerken, overzicht, volledig scherm
+   Verschijnt alleen als de muis beweegt. Nooit op de slide zelf, nooit bij afdrukken.
+   =========================================================== */
+.dk{--dk-bg:rgba(0,40,60,.9);--dk-fg:#fff;--dk-accent:#FA6432;font-family:var(--font,system-ui,sans-serif)}
+.dk-btn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--dk-bg);color:var(--dk-fg);cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.3);transition:background .2s}
+.dk-btn:hover,.dk-btn:focus-visible,.dk-btn[aria-pressed="true"]{background:var(--dk-accent)}
+.dk-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dk-arrow{position:fixed;top:50%;margin-top:-28px;width:56px;height:56px;z-index:900}
+.dk-prev{left:18px}.dk-next{right:18px}
+.dk-bar{position:fixed;top:16px;right:16px;display:flex;gap:10px;z-index:900}
+.dk-arrow,.dk-bar{opacity:0;pointer-events:none;transition:opacity .3s}
+body.dk-awake .dk-arrow,body.dk-awake .dk-bar,body.dk-editing .dk-bar{opacity:1;pointer-events:auto}
+body .dk-arrow.dk-end{opacity:0;pointer-events:none}
+body.dk-idle,body.dk-idle *{cursor:none!important}
+@media (hover:none){.dk-arrow{display:none}}
+.dk-save{display:none;width:auto;padding:0 22px;border-radius:24px;font-size:16px;gap:10px}
+body.dk-editing .dk-save{display:flex;align-items:center}
+.dk-save.dk-dirty::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--dk-accent)}
+.dk-save.dk-dirty:hover::after{background:var(--dk-fg)}
+body.dk-editing .slide [data-dk][contenteditable]{outline:3px dashed rgba(250,100,50,.6);outline-offset:8px;cursor:text}
+body.dk-editing .slide [data-dk][contenteditable]:focus{outline-style:solid;outline-color:#FA6432}
+body.dk-editing .slide [data-step],body.dk-editing .slide .reveal{opacity:1!important;transform:none!important}
+.dk-ov{position:fixed;inset:0;z-index:970;background:rgba(0,10,30,.96);overflow:auto;padding:80px 40px 48px;display:none}
+.dk-ov.open{display:block}
+.dk-grid{display:grid;grid-template-columns:repeat(auto-fill,288px);gap:30px 24px;justify-content:center}
+.dk-th{all:unset;cursor:pointer;display:block;color:#C9D3DA;font-size:15px;line-height:1.3}
+.dk-box{position:relative;width:288px;height:162px;overflow:hidden;border-radius:4px;background:#fff;outline:3px solid transparent;outline-offset:3px}
+.dk-th:hover .dk-box,.dk-th.dk-sel .dk-box{outline-color:rgba(255,255,255,.7)}
+.dk-th.dk-cur .dk-box{outline-color:var(--dk-accent)}
+.dk-th>span{display:block;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-box>.slide{position:absolute;inset:auto;left:0;top:0;width:1920px;height:1080px;transform:scale(.15);transform-origin:0 0;visibility:visible!important;opacity:1!important;pointer-events:none!important}
+.dk-box .slide,.dk-box .slide *,.dk-box .slide *::before,.dk-box .slide *::after{transition:none!important;animation:none!important}
+.dk-box [data-step],.dk-box .reveal{opacity:1!important;transform:none!important}
+.dk-toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-10px);background:var(--dk-bg);color:#fff;padding:12px 22px;border-radius:8px;font-size:16px;line-height:1.4;z-index:995;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:80vw;text-align:center}
+.dk-toast.show{opacity:1;transform:translate(-50%,0)}
+@media print{.dk{display:none!important}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+
+  <section class="slide">
+    <h1 style="position:absolute;left:var(--px);top:300px">Openingszin</h1>
+    <aside class="notes">Wat ik zeg bij de opening.</aside>
+  </section>
+
+  <section class="slide">
+    <h2 style="position:absolute;left:var(--px);top:140px">Eén idee per slide</h2>
+    <p data-step="1" style="position:absolute;left:var(--px);top:420px">Verschijnt bij de eerste klik.</p>
+    <aside class="notes">Wat ik zeg bij deze slide.</aside>
+  </section>
+
+</main>
+<div id="notes"></div><div id="black"></div>
+<div id="help"><div>
+  <kbd>→</kbd>spatie of PageDown: verder<br>
+  <kbd>←</kbd>PageUp: terug<br>
+  <kbd>Home</kbd><kbd>End</kbd>eerste of laatste slide<br>
+  <kbd>N</kbd>sprekersnotities<br>
+  <kbd>B</kbd>zwart scherm<br>
+  <kbd>F</kbd>volledig scherm<br>
+  <kbd>O</kbd>overzicht van alle slides<br>
+  <kbd>E</kbd>tekst bewerken, opslaan met Ctrl/Cmd+S<br>
+  <kbd>?</kbd>dit venster, <kbd>Esc</kbd>sluiten<br>
+  Beweeg de muis: pijltjes links en rechts, knoppen rechtsboven.<br>
+  Op een touchscreen: veeg naar links of rechts.
+</div></div>
+<script>
+/* ===========================================================
+   BEDIENING MET DE MUIS: pijltjes, bewerken + opslaan, overzicht, volledig scherm
+   Dit blok staat bovenaan het enige script van het bestand. Zo kan "Opslaan"
+   het bestand terugschrijven zoals het was, met alleen jouw tekstwijzigingen erin.
+   Verwacht verderop: window.deck = { slides, cur, step, max, show(i, atEnd), next(), prev() }.
+   Toetsen: O = overzicht, E = bewerken, F = volledig scherm, Ctrl/Cmd+S = opslaan.
+   =========================================================== */
+(function(){
+  // 1. Elk element met eigen tekst op een slide wordt bewerkbaar (niet in notities, knoppen of [data-noedit]).
+  const SKIP = 'svg,aside,script,style,button,input,textarea,select,[data-noedit]';
+  let n = 0;
+  document.querySelectorAll('.slide').forEach(s => s.querySelectorAll('*').forEach(el => {
+    if (el.closest(SKIP) || (el.parentElement && el.parentElement.closest('[data-dk]'))) return;
+    if ([...el.childNodes].some(c => c.nodeType === 3 && c.textContent.trim())) el.dataset.dk = n++;
+  }));
+
+  // 2. Het bestand zoals het geladen werd, voor er iets beweegt.
+  const PRISTINE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+  // 3. De knoppen (buiten de scène, dus nooit op de slide en nooit in het opgeslagen bestand).
+  const ICON_FULL = '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>';
+  const ICON_EXIT = '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>';
+  const ui = document.createElement('div');
+  ui.className = 'dk';
+  ui.innerHTML =
+    '<button class="dk-btn dk-arrow dk-prev" title="Vorige (←)" aria-label="Vorige"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    '<button class="dk-btn dk-arrow dk-next" title="Volgende (→)" aria-label="Volgende"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>' +
+    '<div class="dk-bar">' +
+      '<button class="dk-btn dk-save" title="Opslaan (Ctrl/Cmd+S)">Opslaan</button>' +
+      '<button class="dk-btn dk-edit" title="Tekst bewerken (E)" aria-label="Tekst bewerken" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>' +
+      '<button class="dk-btn dk-ovbtn" title="Overzicht (O)" aria-label="Overzicht van alle slides"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg></button>' +
+      '<button class="dk-btn dk-full" title="Volledig scherm (F)" aria-label="Volledig scherm"><svg viewBox="0 0 24 24">' + ICON_FULL + '</svg></button>' +
+    '</div>' +
+    '<div class="dk-ov" role="dialog" aria-label="Overzicht van alle slides"><div class="dk-grid"></div></div>' +
+    '<div class="dk-toast" role="status"></div>';
+  document.body.appendChild(ui);
+  const $ = q => ui.querySelector(q), D = () => window.deck, body = document.body;
+  const ov = $('.dk-ov'), grid = $('.dk-grid');
+  let idle = null, editing = false, handle = null, sel = 0;
+  const dirty = new Set();
+
+  function toast(msg){ const t = $('.dk-toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 4000); }
+  function refresh(){
+    const d = D(); if (!d) return;
+    $('.dk-prev').classList.toggle('dk-end', d.cur === 0 && !(d.step > 0));
+    $('.dk-next').classList.toggle('dk-end', d.cur === d.slides.length - 1 && !((d.step || 0) < (d.max || 0)));
+  }
+  function wake(){
+    body.classList.add('dk-awake'); body.classList.remove('dk-idle'); refresh();
+    clearTimeout(idle);
+    idle = setTimeout(() => {
+      if (ui.querySelector('.dk-bar:hover,.dk-arrow:hover')) return wake();
+      body.classList.remove('dk-awake');
+      if (!editing && !ov.classList.contains('open')) body.classList.add('dk-idle');
+    }, 2500);
+  }
+  addEventListener('mousemove', wake);
+  ui.addEventListener('mousedown', e => { if (e.target.closest('.dk-btn')) e.preventDefault(); });
+
+  // Pijltjes
+  $('.dk-prev').addEventListener('click', () => { D().prev(); refresh(); });
+  $('.dk-next').addEventListener('click', () => { D().next(); refresh(); });
+
+  // Volledig scherm
+  function full(){
+    const de = document.documentElement;
+    if (!document.fullscreenEnabled) return toast('Volledig scherm kan niet in dit venster. Open het bestand zelf in Chrome of Edge.');
+    try {
+      const p = document.fullscreenElement ? document.exitFullscreen() : de.requestFullscreen();
+      if (p && p.catch) p.catch(() => toast('Volledig scherm lukte niet.'));
+    } catch (e) { toast('Volledig scherm lukte niet.'); }
+  }
+  document.addEventListener('fullscreenchange', () => { $('.dk-full svg').innerHTML = document.fullscreenElement ? ICON_EXIT : ICON_FULL; });
+  $('.dk-full').addEventListener('click', full);
+
+  // Overzicht: alle slides als miniatuur, klik om ernaartoe te springen
+  function label(s, i){
+    const h = s.querySelector('h1,h2,h3');
+    if (!h) return String(i + 1);
+    const c = h.cloneNode(true); c.querySelectorAll('br').forEach(b => b.replaceWith(' '));
+    return (i + 1) + '  ' + c.textContent.replace(/\s+/g, ' ').trim();
+  }
+  function openOv(){
+    const d = D(); grid.innerHTML = '';
+    d.slides.forEach((s, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dk-th' + (i === d.cur ? ' dk-cur' : '');
+      const box = document.createElement('div'); box.className = 'dk-box';
+      const c = s.cloneNode(true);
+      c.querySelectorAll('aside.notes').forEach(x => x.remove());
+      [c, ...c.querySelectorAll('[id],[data-dk],[contenteditable]')].forEach(x => { x.removeAttribute('id'); x.removeAttribute('data-dk'); x.removeAttribute('contenteditable'); });
+      const only = [...c.querySelectorAll('[data-only]')];
+      if (only.length){ const m = Math.min(...only.map(x => +x.dataset.only)); only.forEach(x => x.classList.toggle('is-on', +x.dataset.only === m)); }
+      let mx = 0; c.querySelectorAll('[data-step]').forEach(x => { x.classList.add('is-on'); mx = Math.max(mx, +x.dataset.step); });
+      for (let k = 1; k <= mx; k++) c.classList.add('step-' + k);
+      c.classList.add('active', 'visible', 'on'); c.setAttribute('inert', '');
+      box.appendChild(c); b.appendChild(box);
+      const t = document.createElement('span'); t.textContent = label(s, i); b.appendChild(t);
+      b.addEventListener('click', () => go(i));
+      grid.appendChild(b);
+    });
+    ov.classList.add('open'); body.classList.remove('dk-idle');
+    sel = d.cur; mark();
+  }
+  function closeOv(){ ov.classList.remove('open'); grid.innerHTML = ''; }
+  function go(i){ closeOv(); D().show(i); refresh(); }
+  function mark(){ [...grid.children].forEach((b, i) => b.classList.toggle('dk-sel', i === sel)); const b = grid.children[sel]; if (b) b.scrollIntoView({block: 'nearest'}); }
+  $('.dk-ovbtn').addEventListener('click', () => ov.classList.contains('open') ? closeOv() : openOv());
+  ov.addEventListener('click', e => { if (e.target === ov || e.target === grid) closeOv(); });
+
+  // Bewerken: klik op een tekst en typ. Klikken op de slide doet dan niets anders.
+  function editables(){ return D().slides.flatMap(s => [...s.querySelectorAll('[data-dk]')]); }
+  function setEdit(on){
+    editing = on; body.classList.toggle('dk-editing', on);
+    $('.dk-edit').setAttribute('aria-pressed', String(on));
+    editables().forEach(el => { if (on){ el.contentEditable = 'true'; el.spellcheck = false; } else { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); } });
+    if (!on && document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
+    toast(on ? 'Bewerken staat aan. Klik op een tekst en typ. Opslaan met de knop of Ctrl/Cmd+S.'
+             : dirty.size ? 'Bewerken staat uit. Je wijzigingen zijn nog niet opgeslagen.' : 'Bewerken staat uit.');
+    wake();
+  }
+  $('.dk-edit').addEventListener('click', () => setEdit(!editing));
+  document.addEventListener('input', e => {
+    const el = editing && e.target.closest && e.target.closest('.slide [data-dk]');
+    if (el){ dirty.add(el.dataset.dk); $('.dk-save').classList.add('dk-dirty'); }
+  });
+  document.addEventListener('click', e => { if (editing && e.target.closest('.slide')) e.stopPropagation(); }, true);
+  addEventListener('beforeunload', e => { if (dirty.size){ e.preventDefault(); e.returnValue = ''; } });
+
+  // Opslaan: het oorspronkelijke bestand met jouw nieuwe teksten erin.
+  function cleanInner(el){
+    const c = el.cloneNode(true);
+    c.querySelectorAll('[contenteditable],[spellcheck]').forEach(x => { x.removeAttribute('contenteditable'); x.removeAttribute('spellcheck'); });
+    c.querySelectorAll('.is-on,.is-hl').forEach(x => { x.classList.remove('is-on', 'is-hl'); if (!x.classList.length) x.removeAttribute('class'); });
+    return c.innerHTML;
+  }
+  function build(){
+    const doc = new DOMParser().parseFromString(PRISTINE, 'text/html');
+    dirty.forEach(id => {
+      const live = D().slides.map(s => s.querySelector('[data-dk="' + id + '"]')).find(Boolean);
+      const old = doc.querySelector('[data-dk="' + id + '"]');
+      if (live && old) old.innerHTML = cleanInner(live);
+    });
+    doc.querySelectorAll('[data-dk]').forEach(x => x.removeAttribute('data-dk'));
+    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML + '\n';
+  }
+  function fileName(){
+    let f = ''; try { f = decodeURIComponent(location.pathname.split('/').pop()); } catch (e) {}
+    return /\.html?$/i.test(f) ? f : 'presentatie.html';
+  }
+  async function save(){
+    const html = build(), name = fileName();
+    let framed = true; try { framed = window.self !== window.top; } catch (e) {}
+    try {
+      if (window.showSaveFilePicker && !framed){
+        if (!handle) handle = await window.showSaveFilePicker({suggestedName: name, types: [{description: 'HTML-presentatie', accept: {'text/html': ['.html']}}]});
+        const w = await handle.createWritable(); await w.write(html); await w.close();
+        dirty.clear(); $('.dk-save').classList.remove('dk-dirty');
+        toast('Opgeslagen in ' + handle.name + '.');
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'})); a.download = name;
+        body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+        if (framed) toast('In dit venster kan opslaan geblokkeerd zijn. Open het bestand zelf in Chrome of Edge om te bewaren.');
+        else { dirty.clear(); $('.dk-save').classList.remove('dk-dirty'); toast('Gedownload als ' + name + '. Vervang daarmee je oude bestand.'); }
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      toast('Opslaan lukte niet: ' + (err && err.message ? err.message : err));
+    }
+  }
+  $('.dk-save').addEventListener('click', save);
+
+  // Toetsen. Dit luistert vóór de rest van de bediening, zodat typen in een tekst niet naar de volgende slide springt.
+  addEventListener('keydown', e => {
+    const k = e.key;
+    if ((e.metaKey || e.ctrlKey) && (k === 's' || k === 'S')){
+      if (editing || dirty.size){ e.preventDefault(); e.stopImmediatePropagation(); save(); }
+      return;
+    }
+    if (e.target.isContentEditable){ if (k === 'Escape') e.target.blur(); e.stopImmediatePropagation(); return; }
+    if (ov.classList.contains('open')){
+      const all = grid.children, cnt = all.length;
+      const cols = Math.max(1, [...all].filter(b => b.offsetTop === all[0].offsetTop).length);
+      if (k === 'Escape' || k === 'o' || k === 'O') closeOv();
+      else if (k === 'Enter' || k === ' ') { go(sel); }
+      else {
+        if (k === 'ArrowRight') sel = Math.min(cnt - 1, sel + 1);
+        else if (k === 'ArrowLeft') sel = Math.max(0, sel - 1);
+        else if (k === 'ArrowDown') sel = Math.min(cnt - 1, sel + cols);
+        else if (k === 'ArrowUp') sel = Math.max(0, sel - cols);
+        else if (k === 'Home') sel = 0;
+        else if (k === 'End') sel = cnt - 1;
+        mark();
+      }
+      e.preventDefault(); e.stopImmediatePropagation(); return;
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (k === 'o' || k === 'O'){ e.stopImmediatePropagation(); openOv(); }
+    else if (k === 'e' || k === 'E'){ e.stopImmediatePropagation(); setEdit(!editing); }
+    else if (k === 'f' || k === 'F'){ e.stopImmediatePropagation(); full(); }
+    else if (k === 'Escape' && editing) setEdit(false);
+    else if (!editing) body.classList.remove('dk-awake');
+    setTimeout(refresh, 0);
+  }, true);
+})();
+/* ===========================================================
+   SLIDES EN STAPPEN
+   → ↓ spatie of PageDown = verder, ← ↑ Backspace of PageUp = terug (ook met een presenter-remote)
+   Home/End = eerste/laatste slide, N = sprekersnotities, B = zwart scherm, ? = hulp, Esc = sluiten
+   Op een touchscreen: vegen naar links of rechts
+   =========================================================== */
+const stage=document.getElementById('stage'), slides=[...stage.querySelectorAll('.slide')], notes=document.getElementById('notes');
+let cur=0, step=0;
+const max=s=>Math.max(0,...[...s.querySelectorAll('[data-step]')].map(e=>+e.dataset.step));
+function fit(){const f=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`}
+function render(){slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  slides[cur].querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('is-on',step>=+e.dataset.step));
+  const n=slides[cur].querySelector('aside.notes');notes.innerHTML=`<small>Slide ${cur+1}/${slides.length}</small><p>${n?n.innerHTML:''}</p>`}
+function show(i,atEnd){cur=Math.max(0,Math.min(i,slides.length-1));step=atEnd?max(slides[cur]):0;render()}
+function next(){if(step<max(slides[cur])){step++;render()}else if(cur<slides.length-1)show(cur+1)}
+function prev(){if(step>0){step--;render()}else if(cur>0)show(cur-1,true)}
+window.deck={slides,show,next,prev,get cur(){return cur},get step(){return step},get max(){return max(slides[cur])}};
+const black=document.getElementById('black'), help=document.getElementById('help');
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home')show(0)
+  else if(k==='End')show(slides.length-1,true)
+  else if(k==='n'||k==='N')notes.classList.toggle('open')
+  else if(k==='b'||k==='B'||k==='.')black.classList.toggle('on')
+  else if(k==='?'||k==='h'||k==='H')help.classList.toggle('open')
+  else if(k==='Escape'){help.classList.remove('open');black.classList.remove('on')}});
+help.addEventListener('click',()=>help.classList.remove('open'));
+black.addEventListener('click',()=>black.classList.remove('on'));
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null||document.body.classList.contains('dk-editing'))return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)(dx<0?next:prev)()});
+addEventListener('resize',fit);fit();show(0);
+</script>
+</body>
+</html>
